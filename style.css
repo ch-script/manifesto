@@ -1,0 +1,224 @@
+/* Import design constants */
+@import url("tokens.css");
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-parchment);
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.15;
+    padding: 3rem 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.manifesto {
+    position: relative;
+    max-width: 104ch;
+    width: 100%;
+    padding: 1rem 3.5rem;
+    border-left: var(--rail-outer-border);
+    border-right: var(--rail-outer-border);
+}
+
+.manifesto::before,
+.manifesto::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: var(--rail-inner-border);
+    pointer-events: none;
+}
+
+.manifesto::before {
+    left: var(--rail-gap);
+}
+
+.manifesto::after {
+    right: var(--rail-gap);
+}
+
+h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.02em;
+}
+
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin-bottom: 1.35rem;
+    text-align: justify;
+}
+
+.intro-text {
+    font-size: 1.1 rem;
+    line-height: 1.15;
+    color: var(--text-muted);
+    margin-bottom: 2.2rem;
+}
+
+mark {
+    background-color: var(--highlight-bg);
+    color: var(--text-primary);
+    padding: 0.05em 0.3em;
+    font-weight: 600;
+}
+
+/* --- MODULAR IMAGE SYSTEM --- */
+.image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.float-left {
+    float: left;
+    width: 245px;
+    margin: 0.4rem 1.8rem 1.2rem 0;
+}
+
+.hard-shadow {
+    box-shadow: var(--hard-shadow);
+}
+
+.double-border {
+    border: var(--img-outer-border);
+    outline: var(--img-inner-border);
+    outline-offset: var(--img-inner-offset);
+}
+
+/* Utility classes for text scale & opacity */
+.text-sm { font-size: 0.85em; }
+.text-lg { font-size: 1.25em; }
+.text-muted { color: var(--text-muted); }
+
+.sidenote {
+    font-size: 0.85em;
+    color: var(--text-muted);
+}
+
+/* --- VINTAGE PHOTO FRAME COMPONENT --- */
+.photo-frame {
+    display: inline-block; /* Fits tightly to the image width */
+    background-color: var(--frame-bg);
+    border: var(--frame-border);
+    padding: var(--frame-padding);
+    margin: 1.8rem 0;
+    max-width: 100%;
+}
+
+/* Automatically adjust bottom padding if a caption is present */
+.photo-frame:has(figcaption) {
+    padding-bottom: 0.9rem;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(var(--ink-rgb), 0.15); /* Subtle inner photo edge */
+}
+
+.photo-frame figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Optional alignment helpers for frames */
+.frame-center {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* --- SIDE-BY-SIDE PHOTO GRID --- */
+.photo-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 1.8rem;
+    align-items: start; /* Aligns both frames cleanly at the top edge */
+    margin: 2rem 0;
+}
+
+.photo-row .photo-frame {
+    margin: 0; /* Grid 'gap' handles the spacing now */
+    width: 100%;
+}
+
+/* Optional: Add class="photo-row equal-height" if you want both images cropped to the exact same height */
+.photo-row.equal-height img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Stack frames vertically on mobile */
+@media (max-width: 650px) {
+    .photo-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+
+/* --- MOBILE RESPONSIVE ADAPTATION --- */
+@media (max-width: 650px) {
+    body {
+        font-size: 1.25rem;
+        padding: 2rem 0.75rem;
+    }
+
+    .manifesto {
+        padding: 0.5rem 1.4rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .intro-text {
+        font-size: 1.08rem;
+    }
+
+    .float-left {
+        float: none;
+        width: 100%;
+        max-width: 280px;
+        margin: 1.5rem auto;
+    }
+
+    p {
+        text-align: left;
+    }
+}
